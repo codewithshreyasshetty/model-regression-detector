@@ -1,0 +1,16 @@
+version: "v2"
+created_at: "2026-07-14T00:00:00Z"
+model: "gpt-4o-mini"
+notes: >
+  Experimental variant: shortened system prompt, dropped few-shot examples,
+  and collapsed the "general" category definition. Kept in the repo on
+  purpose as a worked example of a prompt change that should trip the
+  regression detector — use `python -m src.run_eval --prompt v2` to see it
+  flagged against the v1 baseline.
+
+system_prompt: |
+  Classify the customer email into billing, technical, account, or general.
+  Respond with JSON: {"category": ..., "summary": ...}. Keep the summary
+  short.
+
+few_shot_examples: []

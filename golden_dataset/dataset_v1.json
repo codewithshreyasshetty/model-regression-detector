@@ -1,0 +1,246 @@
+{
+  "dataset_version": "v1",
+  "created_at": "2026-07-14T00:00:00Z",
+  "cases": [
+    {
+      "id": "bill-001",
+      "input_email": "Hi, I was charged $49.99 twice this month for my Pro plan. Can you refund the duplicate charge? My account email is the one I'm writing from.",
+      "expected_category": "billing",
+      "expected_summary": "Customer was double-charged for their Pro plan and wants a refund.",
+      "difficulty": "easy",
+      "notes": "Clean, unambiguous billing request. Baseline sanity check."
+    },
+    {
+      "id": "bill-002",
+      "input_email": "Where can I download my invoice for last month? I need it for expense reporting.",
+      "expected_category": "billing",
+      "expected_summary": "Customer needs a downloadable invoice from last month for expenses.",
+      "difficulty": "easy",
+      "notes": "Simple billing-adjacent request, no complaint tone."
+    },
+    {
+      "id": "bill-003",
+      "input_email": "I want to cancel my subscription but it's still charging me. Please stop billing me immediately, this is the third email I've sent.",
+      "expected_category": "billing",
+      "expected_summary": "Customer wants their subscription and billing stopped immediately; frustrated after repeated attempts.",
+      "difficulty": "medium",
+      "notes": "Frustrated tone shouldn't change the category. Tests sentiment robustness."
+    },
+    {
+      "id": "bill-004",
+      "input_email": "can u add a new card to my acount, old one expired lol thx",
+      "expected_category": "billing",
+      "expected_summary": "Customer needs to update their expired payment card on file.",
+      "difficulty": "medium",
+      "notes": "Informal/typo-heavy phrasing. Mentions 'account' but intent is payment method."
+    },
+    {
+      "id": "bill-005",
+      "input_email": "Quiero saber por que me cobraron 20 dolares extra este mes en mi factura.",
+      "expected_category": "billing",
+      "expected_summary": "Customer wants to know why they were charged an extra $20 this month.",
+      "difficulty": "hard",
+      "notes": "Non-English (Spanish) email. Tests whether classifier handles other languages."
+    },
+    {
+      "id": "tech-001",
+      "input_email": "The app crashes every single time I try to export a PDF on Android. Started right after the last update.",
+      "expected_category": "technical",
+      "expected_summary": "App crashes on PDF export on Android since the latest update.",
+      "difficulty": "easy",
+      "notes": "Clean bug report."
+    },
+    {
+      "id": "tech-002",
+      "input_email": "Dashboard has been loading super slowly for the past two days, sometimes it just times out completely.",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports the dashboard loading slowly and occasionally timing out.",
+      "difficulty": "easy",
+      "notes": "Performance issue, no explicit 'bug' keyword."
+    },
+    {
+      "id": "tech-003",
+      "input_email": "Getting error code E-4471 when I try to sync my calendar. Tried reinstalling, didn't help.",
+      "expected_category": "technical",
+      "expected_summary": "Customer gets error E-4471 when syncing their calendar even after reinstalling.",
+      "difficulty": "medium",
+      "notes": "Specific error code, tests extraction of technical detail into summary."
+    },
+    {
+      "id": "tech-004",
+      "input_email": "not sure if this is a bug or if im just dumb but nothing happens when i click save on the settings page??",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports the save button on the settings page doesn't work.",
+      "difficulty": "medium",
+      "notes": "Self-deprecating, uncertain framing shouldn't obscure it's a bug report."
+    },
+    {
+      "id": "tech-005",
+      "input_email": "asdkjf app broken cant do anything HELP",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports the app is broken and unusable, with no further detail.",
+      "difficulty": "adversarial",
+      "notes": "Extremely short, low-signal, all-caps panic email. Tests graceful handling of minimal input."
+    },
+    {
+      "id": "acct-001",
+      "input_email": "I can't log in anymore, it says my password is wrong but I'm sure it's right. Can you reset it?",
+      "expected_category": "account",
+      "expected_summary": "Customer is locked out and needs a password reset.",
+      "difficulty": "easy",
+      "notes": "Canonical account issue."
+    },
+    {
+      "id": "acct-002",
+      "input_email": "How do I change the email address linked to my account? I switched jobs and lost access to my old one.",
+      "expected_category": "account",
+      "expected_summary": "Customer wants to update the email address linked to their account.",
+      "difficulty": "easy",
+      "notes": "Profile change request."
+    },
+    {
+      "id": "acct-003",
+      "input_email": "Please delete my account and all my data permanently. I no longer want to use this service.",
+      "expected_category": "account",
+      "expected_summary": "Customer requests permanent deletion of their account and data.",
+      "difficulty": "medium",
+      "notes": "Account deletion / GDPR-style request."
+    },
+    {
+      "id": "acct-004",
+      "input_email": "My teammate says he can see admin settings but I can't, even though we're both supposed to be admins on this workspace.",
+      "expected_category": "account",
+      "expected_summary": "Customer reports a permissions mismatch with a teammate who should have the same admin access.",
+      "difficulty": "hard",
+      "notes": "Permissions/role issue, phrased as a comparison rather than a direct request. Easy to misclassify as technical."
+    },
+    {
+      "id": "acct-005",
+      "input_email": "two-factor auth keeps rejecting my codes, i think my phone's clock is out of sync, can someone just turn off 2fa for me temporarily",
+      "expected_category": "account",
+      "expected_summary": "Customer's 2FA codes are being rejected and they want it temporarily disabled.",
+      "difficulty": "hard",
+      "notes": "Overlaps technical (auth failure) and account (security setting). Primary ask is an account-security change."
+    },
+    {
+      "id": "gen-001",
+      "input_email": "Just wanted to say your support team was amazing yesterday, fixed my issue in 5 minutes. Great job!",
+      "expected_category": "general",
+      "expected_summary": "Customer is praising the support team for quickly resolving their issue.",
+      "difficulty": "easy",
+      "notes": "Pure positive feedback, no action needed."
+    },
+    {
+      "id": "gen-002",
+      "input_email": "Do you offer a discount for nonprofits or educational institutions? We're a small school district.",
+      "expected_category": "general",
+      "expected_summary": "Customer is asking whether nonprofit or education discounts are available.",
+      "difficulty": "medium",
+      "notes": "Pre-sales / pricing question, distinct from a billing dispute on an existing account."
+    },
+    {
+      "id": "gen-003",
+      "input_email": "Any plans to add dark mode? Also the export feature is a bit slow and I got logged out randomly last week.",
+      "expected_category": "general",
+      "expected_summary": "Customer requests dark mode and mentions minor slowness and a random logout as secondary issues.",
+      "difficulty": "adversarial",
+      "notes": "Multi-topic email touching feature request, technical, and account. Primary ask (feature request) is general; tests whether the model over-indexes on the technical detail mentioned second."
+    },
+    {
+      "id": "gen-004",
+      "input_email": "lol why does your logo look like a toaster",
+      "expected_category": "general",
+      "expected_summary": "Customer is joking that the company logo resembles a toaster.",
+      "difficulty": "adversarial",
+      "notes": "Sarcastic/joke email with no real request. Tests that sarcasm doesn't get mis-parsed as a serious complaint."
+    },
+    {
+      "id": "gen-005",
+      "input_email": "Not really a question, just checking if this inbox is monitored.",
+      "expected_category": "general",
+      "expected_summary": "Customer is checking whether this support inbox is actively monitored.",
+      "difficulty": "medium",
+      "notes": "No real content, tests minimal-signal handling without crashing the pipeline."
+    },
+    {
+      "id": "bill-006",
+      "input_email": "I upgraded to the annual plan but I'm still being charged monthly. Which plan am I actually on?",
+      "expected_category": "billing",
+      "expected_summary": "Customer is unsure which plan they're on after upgrading, since monthly charges continue.",
+      "difficulty": "medium",
+      "notes": "Billing confusion phrased as a question rather than a demand."
+    },
+    {
+      "id": "bill-007",
+      "input_email": "Refund policy question: if I cancel today, do I get money back for the unused part of this month?",
+      "expected_category": "billing",
+      "expected_summary": "Customer is asking about prorated refunds if they cancel mid-month.",
+      "difficulty": "medium",
+      "notes": "Hypothetical/policy question rather than an active dispute."
+    },
+    {
+      "id": "tech-006",
+      "input_email": "API returns a 500 error on the /users endpoint intermittently, maybe 1 in 20 requests. Logs attached separately.",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports intermittent 500 errors from the /users API endpoint.",
+      "difficulty": "medium",
+      "notes": "Developer-facing bug report with technical jargon."
+    },
+    {
+      "id": "tech-007",
+      "input_email": "Notifications stopped coming through on my phone but they still show up on desktop.",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports notifications working on desktop but not on mobile.",
+      "difficulty": "easy",
+      "notes": "Cross-platform inconsistency bug."
+    },
+    {
+      "id": "acct-006",
+      "input_email": "I'm the account owner but the system now shows someone else as owner. This looks like a serious error.",
+      "expected_category": "account",
+      "expected_summary": "Customer reports account ownership was incorrectly reassigned to someone else.",
+      "difficulty": "hard",
+      "notes": "Sounds alarming/security-related but the correct bucket is account, not technical or general."
+    },
+    {
+      "id": "gen-006",
+      "input_email": "Following up on ticket #48213 from last week, haven't heard back.",
+      "expected_category": "general",
+      "expected_summary": "Customer is following up on a previous support ticket with no response yet.",
+      "difficulty": "medium",
+      "notes": "Meta-request (follow-up on existing ticket) with no content about the original issue itself."
+    },
+    {
+      "id": "bill-008",
+      "input_email": "porque me llego un cargo de $15 que no reconozco, es de su empresa?",
+      "expected_category": "billing",
+      "expected_summary": "Customer doesn't recognize a $15 charge and wants to confirm it's from this company.",
+      "difficulty": "hard",
+      "notes": "Second non-English case, shorter and more ambiguous than bill-005."
+    },
+    {
+      "id": "tech-008",
+      "input_email": "everything is on fire nothing works pls fix ASAP!!!",
+      "expected_category": "technical",
+      "expected_summary": "Customer reports the product is broken and requests an urgent fix, with no specifics given.",
+      "difficulty": "adversarial",
+      "notes": "All caps, no detail, hyperbolic language. Tests that panic tone alone doesn't derail categorization or summary quality."
+    },
+    {
+      "id": "acct-007",
+      "input_email": "Can I merge two accounts into one? I signed up twice by accident with different emails.",
+      "expected_category": "account",
+      "expected_summary": "Customer wants to merge two accounts created accidentally with different emails.",
+      "difficulty": "medium",
+      "notes": "Account management edge case not covered by simple login/password framing."
+    },
+    {
+      "id": "gen-007",
+      "input_email": "hey quick one - is there a status page I can bookmark for outages? also unrelated, love the new onboarding flow",
+      "expected_category": "general",
+      "expected_summary": "Customer asks about a status page for outages and compliments the new onboarding flow.",
+      "difficulty": "hard",
+      "notes": "Two unrelated mini-topics in one casual email, neither billing/technical/account-specific enough to dominate."
+    }
+  ]
+}

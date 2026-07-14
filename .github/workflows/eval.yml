@@ -1,0 +1,66 @@
+name: LLM Regression Eval
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "golden_dataset/**"
+      - "src/**"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run regression eval
+        id: eval
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          ACTIVE_PROMPT_VERSION: v1
+          ACTIVE_DATASET_VERSION: v1
+        run: |
+          python -m src.run_eval --prompt "$ACTIVE_PROMPT_VERSION" --dataset "$ACTIVE_DATASET_VERSION" \
+            | tee eval_output.txt
+        continue-on-error: true
+
+      - name: Upload HTML report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/*.html
+
+      - name: Comment on PR with eval summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const output = fs.readFileSync('eval_output.txt', 'utf8');
+            const body = `### 🧪 LLM Regression Eval Results\n\n\`\`\`\n${output}\n\`\`\`\n\nFull HTML diff report is attached as a workflow artifact ("eval-report").`;
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
+
+      - name: Fail job if eval was critical
+        run: |
+          # run_eval.py exits 1 on a "critical" regression; surface that here
+          # so the job (and therefore the required check) actually fails.
+          if grep -q "Status: CRITICAL" eval_output.txt; then
+            echo "Critical regression detected — blocking merge."
+            exit 1
+          fi
