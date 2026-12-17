@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Regression <em>Detection System</em> — SHREYAS A SHETTY</title><meta name="description" content="CI/CD for prompt behaviour: every prompt change runs against a hand-labelled golden dataset, is scored on category accuracy and summary quality, diffe">
+<style>:root{--a:#22d3ee;--b:#fb7185;--a2:#22d3ee55;--b2:#fb718544}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#f4f6fb;background:#070812;overflow-x:hidden}
+a{color:inherit}.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% 0%,var(--a2),transparent 60%),radial-gradient(800px 500px at 90% 20%,var(--b2),transparent 60%),linear-gradient(160deg,#070812,#0b0d22 55%,#070812);animation:hue 14s ease-in-out infinite alternate}
+@keyframes hue{to{filter:hue-rotate(18deg) saturate(1.15)}}
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--a);top:-100px;right:5%}.o2{width:260px;height:260px;background:var(--b);bottom:5%;left:-80px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(36px) translateX(-20px) scale(1.06)}}
+.gridbg{position:fixed;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.14em;font-size:13px}.brand span{color:var(--a)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff10;backdrop-filter:blur(10px);font-size:13px;text-decoration:none;transition:.25s}.pill:hover{transform:translateY(-2px);border-color:var(--a)}
+.hero{padding:76px 0 42px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.kicker{color:var(--a);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7.5vw,84px);line-height:.98;margin:16px 0;letter-spacing:-.03em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}@keyframes shine{to{background-position:200%}}
+.lede{font-size:clamp(17px,2.4vw,21px);line-height:1.65;color:#c9cee0;max-width:780px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:750;border:1px solid #ffffff2a;background:#ffffff10;transition:.25s;cursor:pointer;color:#fff;font-size:15px}.btn:hover{transform:translateY(-3px)}.btn.primary{background:linear-gradient(90deg,var(--a),var(--b));color:#0a0a18;border:0;box-shadow:0 14px 36px -12px var(--a)}
+.note{margin-top:22px;padding:14px 18px;border-left:4px solid var(--a);background:#ffffff0d;border-radius:0 14px 14px 0;color:#d7dbeb;line-height:1.55;max-width:820px}
+section{margin-top:52px}h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;letter-spacing:-.02em}.sub{color:#aeb4cc;line-height:1.6;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff07);border:1px solid #ffffff1f;border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:.3s}.card:hover{transform:translateY(-6px) rotate(-.3deg);border-color:var(--a)}
+.card .ic{font-size:28px}.card h3{margin:12px 0 8px}.card p{color:#b9c0d8;line-height:1.6;margin:0}
+.demo{margin-top:22px;background:#0a0c1ed9;border:1px solid #ffffff26;border-radius:24px;padding:26px;box-shadow:0 30px 70px -30px #000}
+.demo-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#0a0a18;background:linear-gradient(90deg,var(--a),var(--b));padding:6px 12px;border-radius:999px}
+pre{background:#05060f;border:1px solid #ffffff1c;border-radius:16px;padding:18px;overflow:auto;line-height:1.6;color:#d9e2ff;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{padding:8px 13px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22;font-size:13px}
+footer{margin-top:70px;padding-top:26px;border-top:1px solid #ffffff1c;color:#9aa2bd;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;line-height:1.6}
+input[type=text],textarea{width:100%;padding:14px 16px;border-radius:13px;border:1px solid #ffffff2c;background:#ffffff0d;color:#fff;font-size:15px;outline:none}input:focus,textarea:focus{border-color:var(--a)}
+input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.muted{color:#aeb4cc;line-height:1.6}
+@media(max-width:640px){.hero{padding-top:48px}.demo{padding:20px}h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="bg"></div><div class="gridbg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<nav><div class="brand">SHREYAS <span>A SHETTY</span></div><div class="row">
+<a class="pill" href="https://github.com/codewithshreyasshetty/model-regression-detector">GitHub repo ↗</a>
+<a class="pill" href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">Portfolio ↗</a></div></nav>
+<header class="hero"><div class="kicker">CI/CD for prompt behaviour · LLM evals · model-regression-detector</div><h1>Model Regression <em>Detection System</em></h1><p class="lede">CI/CD for prompt behaviour: every prompt change runs against a hand-labelled golden dataset, is scored on category accuracy and summary quality, diffed against the last run, and reported to Slack and the PR — before it ships to users.</p>
+<div class="cta"><a class="btn primary" href="#demo">Try the browser demo ↓</a><a class="btn" href="https://github.com/codewithshreyasshetty/model-regression-detector">View source on GitHub</a></div>
+<div class="note"><strong>Showcase page:</strong> this is a deployment showcase / demo landing page. The full project runs from its repository (see “How to run” below) — any backend or automation here is <em>not</em> running on this static page, and the interactive widget is a clearly-labelled in-browser demo.</div>
+</header>
+<section><h2>What it does</h2><p class="sub">Summarised truthfully from the repository README and file list — no invented metrics or features.</p><div class="cards"><article class="card"><div class="ic">🎯</div><h3>Golden dataset, human-labelled</h3><p>The feature under test is a customer-support email classifier (category + one-line summary), scored against hand-labelled cases — deliberately not LLM-generated ground truth.</p></article><article class="card"><div class="ic">📉</div><h3>Regression + drift detection</h3><p>Per-run diffs catch sudden drops; a rolling-average drift check catches slow degradation no single commit gets blamed for.</p></article><article class="card"><div class="ic">🚦</div><h3>Merge-blocking CI</h3><p>GitHub Actions triggers on prompt/dataset/src changes, comments on the PR, uploads an HTML diff report, and fails the job on a critical verdict.</p></article><article class="card"><div class="ic">🧩</div><h3>Feature-agnostic pipeline</h3><p>Swap the classifier and dataset schema for another LLM feature; the eval / diff / alert machinery stays unchanged. Pydantic typing makes schema drift fail loudly.</p></article></div></section>
+<section id="demo"><h2>Interactive demo</h2><div class="demo"><span class="demo-tag">Browser demo · illustrative chart &amp; thresholds from README</span>
+<p class="muted">Drag the pass-rate drop to see the verdict logic: warning at a 3-point drop, critical (merge-blocking) at 8 points — the defaults documented in the README. The chart line is illustrative, not real run data.</p>
+<canvas id="chart" width="980" height="280" style="width:100%;height:auto;background:#05060f;border:1px solid #ffffff1c;border-radius:16px"></canvas>
+<label class="muted" for="drop">Pass-rate drop vs previous run: <strong id="dropVal" style="color:#fff">1.0 pts</strong></label>
+<input type="range" id="drop" min="0" max="14" step="0.5" value="1">
+<div id="verdict" style="font-size:20px;font-weight:850;padding:16px;border-radius:14px;background:#ffffff0d"></div></div></section>
+<section><h2>Tech stack</h2><div class="chips"><span class="chip">Python</span><span class="chip">Pydantic</span><span class="chip">SQLite</span><span class="chip">Streamlit dashboard</span><span class="chip">GitHub Actions</span><span class="chip">Slack webhooks</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">OpenAI API</span></div></section>
+<section><h2>Architecture &amp; how to run</h2><pre>Setup (README):
+  pip install -r requirements.txt
+  cp .env.example .env        # fill in OPENAI_API_KEY
+
+Run an eval:
+  python -m src.run_eval --prompt v1 --dataset v1
+  # scores cases, saves to SQLite, diffs vs previous run,
+  # writes HTML report, posts to Slack, exits non-zero if critical
+
+Dashboard:  streamlit run streamlit_app.py
+Tests:      pytest tests/ -v   (no API key needed)
+Docker:     docker build -t eval-pipeline .</pre></section>
+<footer><div>Built by <strong style="color:#fff">SHREYAS A SHETTY</strong><br><a href="https://codewithshreyasshetty.github.io/shreyas-portfolio/">codewithshreyasshetty.github.io/shreyas-portfolio</a></div>
+<div><a href="https://github.com/codewithshreyasshetty/model-regression-detector">github.com/codewithshreyasshetty/model-regression-detector</a></div></footer>
+</div><script>
+const c=document.getElementById('chart'),x=c.getContext('2d');
+function draw(drop){x.clearRect(0,0,980,280);x.strokeStyle='#ffffff22';x.lineWidth=1;
+for(let i=1;i<5;i++){x.beginPath();x.moveTo(50,i*52);x.lineTo(940,i*52);x.stroke()}
+const base=[92,93,91,94,93,92,94];const pts=base.concat([94-drop]);
+x.beginPath();pts.forEach((v,i)=>{const px=70+i*122,py=250-(v-70)*8;i?x.lineTo(px,py):x.moveTo(px,py)});
+x.strokeStyle='#22d3ee';x.lineWidth=4;x.lineJoin='round';x.stroke();
+pts.forEach((v,i)=>{const px=70+i*122,py=250-(v-70)*8;x.beginPath();x.arc(px,py,i===pts.length-1?9:6,0,7);
+x.fillStyle=i===pts.length-1?(drop>=8?'#fb7185':drop>=3?'#fbbf24':'#34d399'):'#22d3ee';x.fill()});
+x.fillStyle='#aeb4cc';x.font='15px sans-serif';x.fillText('illustrative pass-rate across runs →',60,28);
+x.fillText('latest run',820,262);}
+const slider=document.getElementById('drop');
+function upd(){const d=+slider.value;document.getElementById('dropVal').textContent=d.toFixed(1)+' pts';draw(d);
+const v=document.getElementById('verdict');
+if(d>=8){v.textContent='🔴 CRITICAL — merge-blocking failure (≥ 8.0 pt drop)';v.style.color='#fb7185'}
+else if(d>=3){v.textContent='🟠 WARNING — regression flagged (≥ 3.0 pt drop)';v.style.color='#fbbf24'}
+else{v.textContent='🟢 OK — within tolerance (< 3.0 pt drop)';v.style.color='#34d399'}}
+slider.oninput=upd;upd();
+</script></body></html>
